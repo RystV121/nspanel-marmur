@@ -1,0 +1,19 @@
+name: Wydanie
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Utwórz wydanie, jeśli wersja jest nowa
+        run: |
+          V=$(python3 -c "import json;print(json.load(open('custom_components/nspanel_marmur/manifest.json'))['version'])")
+          if gh release view "v$V" >/dev/null 2>&1; then echo "v$V już jest"; exit 0; fi
+          awk -v v="### $V" '$0==v{f=1;next} /^### /{f=0} f' CHANGELOG.md > notes.md
+          gh release create "v$V" --target "$GITHUB_SHA" --title "v$V" --notes-file notes.md

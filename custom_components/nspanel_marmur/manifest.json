@@ -1,0 +1,14 @@
+{
+  "domain": "nspanel_marmur",
+  "name": "NSPanel Marmur",
+  "after_dependencies": ["recorder", "esphome"],
+  "codeowners": ["@RystV121"],
+  "config_flow": true,
+  "dependencies": ["http", "websocket_api", "frontend", "panel_custom"],
+  "documentation": "https://github.com/RystV121/nspanel-marmur",
+  "integration_type": "device",
+  "iot_class": "local_push",
+  "issue_tracker": "https://github.com/RystV121/nspanel-marmur/issues",
+  "requirements": [],
+  "version": "0.1.0"
+}
