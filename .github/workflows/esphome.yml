@@ -1,0 +1,24 @@
+name: ESPHome
+on:
+  push:
+    paths: [components/**, esphome/**, .github/workflows/esphome.yml]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install esphome
+      - name: Zbuduj program panelu z plików z tego commita
+        run: |
+          mkdir build && cd build
+          python3 - <<'E'
+          import re
+          s = open("../esphome/nspanel-marmur.yaml").read()
+          s = re.sub(r"external_components:.*?refresh: 1h\n", "external_components:\n  - source: ../components\n    components: [marmur]\n", s, flags=re.S)
+          open("pakiet.yaml", "w").write(s)
+          open("test.yaml", "w").write("substitutions:\n  wifi_ssid: test\n  wifi_password: test-test\npackages:\n  marmur: !include pakiet.yaml\n")
+          E
+          esphome compile test.yaml

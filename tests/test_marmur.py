@@ -64,6 +64,8 @@ async def test_slots(ctrl):
     assert s["light0"] == "1|||ceiling|Górne||0"
     assert s["light1"] == "1|70|ff9a2e|desk|Biurko x|Fireplace|1"
     assert s["heater"].startswith("heat|heating|22,0|21,4|off,auto,heat|")
+    assert s["heater"].endswith("|0.5|5|22.5") and len(s["heater"].split("|")) == 11
+    assert s["buttons"] == "0|1"
     # an unavailable TV and PC are simply off
     assert s["media"].startswith("0|2|TV|")
     assert s["pc"] == "0|1|0|0|0"
@@ -165,3 +167,16 @@ def test_model():
                 {"lights": [{"entity": "light.a", "icon": "nope"}]}):
         with pytest.raises(vol.Invalid):
             model.validate(bad)
+
+
+async def test_upload(hass, ctrl, hass_ws_client):
+    ws = await hass_ws_client(hass)
+    ask = {"type": f"{DOMAIN}/upload", "entry_id": ctrl.entry.entry_id}
+    await ws.send_json_auto_id(ask)
+    assert not (await ws.receive_json())["success"]
+    calls = []
+    hass.services.async_register("esphome", "nspanel_marmur_upload", calls.append)
+    await ws.send_json_auto_id(ask)
+    assert (await ws.receive_json())["success"]
+    await hass.async_block_till_done()
+    assert len(calls) == 1

@@ -2,7 +2,7 @@
 
 Integracja Home Assistant do ściennego Sonoff NSPanel z czarno-złotym ekranem. Układ kafli, czujniki i przyciski ustawiasz w menu, bez YAML-a i bez ponownego wgrywania ekranu.
 
-> **Wersja 0.1.0, w budowie.** Menu i logika działają. Ekran (TFT) i konfiguracja ESPHome powstają, więc panel nie pokaże jeszcze nowego układu.
+> **Wersja 0.2.0.** Program panelu i ekran są gotowe, ale sprawdzone dopiero w symulatorze, jeszcze nie na prawdziwym panelu. Tylko model **EU**.
 
 ## Instalacja
 
@@ -10,6 +10,18 @@ Integracja Home Assistant do ściennego Sonoff NSPanel z czarno-złotym ekranem.
 2. Uruchom ponownie Home Assistanta.
 3. Ustawienia → Urządzenia i usługi → Dodaj integrację → **NSPanel Marmur**. Wpisz nazwę urządzenia z ESPHome (`name:` w YAML-u panelu).
 4. W pasku bocznym pojawi się **NSPanel** (tylko dla administratorów).
+
+## Panel
+
+Potrzebny jest NSPanel, na którym działa już ESPHome. Nic nie rozkręcasz, całość idzie przez Wi-Fi.
+
+1. W ESPHome otwórz panel i podmień `packages:` na te z pliku [esphome/przyklad.yaml](esphome/przyklad.yaml). Zostaw swoją nazwę urządzenia, Wi-Fi, hasło OTA i klucz API.
+2. Install → Wirelessly.
+3. Ustawienia → Urządzenia i usługi → ESPHome → panel → Konfiguruj → włącz **Zezwól urządzeniu na wykonywanie akcji Home Assistant**.
+4. Menu NSPanel → Ekran → **Wgraj ekran na panel**. Trwa to około 10 minut, nie odłączaj wtedy prądu. Jeśli się przerwie, naciśnij jeszcze raz.
+5. Gdy światło wisi na przekaźniku panelu, włącz w urządzeniu **Lewy przycisk steruje przekaźnikiem 1**. Wtedy działa też bez Home Assistanta.
+
+Powrót: przywróć poprzednie `packages:` w ESPHome i wgraj z powrotem poprzedni plik TFT.
 
 ## Co ustawisz w menu
 
@@ -27,5 +39,10 @@ Integracja Home Assistant do ściennego Sonoff NSPanel z czarno-złotym ekranem.
 
 ## Dla programistów
 
+- Program panelu: `components/marmur/core.h` (bez zależności od ESPHome), pakiet w `esphome/`, ekran w `tft/`
 - Jak panel rozmawia z integracją: [docs/PROTOKOL.md](docs/PROTOKOL.md)
 - Testy: `pip install pytest-homeassistant-custom-component` i `pytest`
+
+## Licencje
+
+Napisy na ekranie używają kroju [Jost](https://github.com/indestructible-type/Jost) (SIL Open Font License 1.1).

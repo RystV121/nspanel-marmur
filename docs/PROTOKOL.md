@@ -12,16 +12,19 @@ Akcja API w ESPHome `marmur_set(key: string, value: string)`, w HA widoczna jako
 | `start` | temperatura w pokoju, na zewnątrz, stan pogody |
 | `menu` | kolejność stron: `lights`, `climate`, `media`, `scenes` |
 | `left`, `right` | nazwa, włączone (0/1) |
+| `buttons` | czy lewy i prawy przycisk mają ustawiony dwuklik (0/1); bez niego krótkie naciśnięcie działa od razu |
 | `lights` | liczba świateł |
 | `light0`…`light23` | włączone, jasność w % (puste = bez ściemniania), kolor `rrggbb`, ikona, nazwa, preset, ma presety (0/1) |
 | `room` | włączone, jasność, kolor |
 | `scenes` | liczba scen |
 | `scene0`…`scene26` | ikona, nazwa |
-| `heater`, `ac` | tryb, co robi, cel, teraz, lista trybów po przecinku, nawiew, nazwa, ma Turbo (0/1); pusty tekst = ukryj |
+| `heater`, `ac` | tryb, co robi, cel, teraz, lista trybów po przecinku, nawiew, nazwa, ma Turbo (0/1), krok, najmniej, najwięcej; pusty tekst = ukryj |
 | `media` | włączone, liczba źródeł, nazwa źródła, co gra, odtwarza (0/1), głośność w %, wyciszone, da się włączyć |
 | `pc` | działa, ma włącz, restart, wyloguj, wyłącz (0/1) |
 | `screen` | sekundy do wygaszacza, data (0/1), jasność, jasność wygaszacza (0 = zgaś), noc (0/1) |
 | `history` | 48 temperatur × 10 po przecinku, od najstarszej (puste = brak danych) |
+
+Druga akcja, `marmur_upload`, każe panelowi pobrać plik ekranu z GitHuba i wgrać go na wyświetlacz.
 
 ## Panel → Home Assistant
 

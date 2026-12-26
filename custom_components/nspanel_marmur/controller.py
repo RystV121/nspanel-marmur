@@ -119,6 +119,14 @@ class Controller:
         """The panel runs firmware that knows this integration."""
         return self.hass.services.has_service("esphome", self.service)
 
+    @property
+    def can_upload(self) -> bool:
+        return self.hass.services.has_service("esphome", f"{self.node}_marmur_upload")
+
+    async def async_upload(self) -> None:
+        """The panel downloads the screen file and writes it to the display, about 10 minutes."""
+        await self.hass.services.async_call("esphome", f"{self.node}_marmur_upload", {}, blocking=False)
+
     async def _async_push(self, everything: bool = False) -> None:
         slots = self.slots()
         for listener in list(self._listeners):
@@ -196,6 +204,9 @@ class Controller:
             entity = start[side]
             out[side] = f"{self._label(start[f'{side}_name'], entity)}|{int(self._is_on(entity))}" if entity else "|0"
 
+        out["buttons"] = "|".join(
+            str(int(lay["buttons"][f"{side}_double"]["action"] != "none")) for side in ("left", "right"))
+
         out["lights"] = str(len(lay["lights"]))
         for i, light in enumerate(lay["lights"]):
             on, level, color = self._light(light["entity"])
@@ -244,7 +255,7 @@ class Controller:
         return out
 
     def _climate(self, entity_id: str, name: str, turbo: bool) -> str:
-        """state|action|target|current|modes|fan|name|turbo; an empty string hides the row."""
+        """state|action|target|current|modes|fan|name|turbo|step|min|max; an empty string hides the row."""
         if not entity_id:
             return ""
         state = self._state(entity_id)
@@ -254,6 +265,7 @@ class Controller:
             _deg(attrs.get("temperature")), _deg(attrs.get("current_temperature")),
             ",".join(str(m) for m in attrs.get("hvac_modes") or []),
             _clean(attrs.get("fan_mode")), _clean(name), str(int(turbo)),
+            str(attrs.get("target_temp_step") or 0.5), str(attrs.get("min_temp") or 5), str(attrs.get("max_temp") or 35),
         ))
 
     # ------------------------------------------------------------------ input
@@ -432,7 +444,7 @@ class Controller:
     def info(self) -> dict[str, Any]:
         return {
             "entry_id": self.entry.entry_id, "title": self.entry.title, "node": self.node,
-            "connected": self.connected, "firmware": self.firmware, "last_seen": self.last_seen,
+            "connected": self.connected, "can_upload": self.can_upload, "firmware": self.firmware, "last_seen": self.last_seen,
             "layout": self.layout, "slots": self.slots(),
             "missing": sorted(e for e in self._all_ids() if self.hass.states.get(e) is None),
             "per_page": {"lights": LIGHTS_PER_PAGE, "scenes": SCENES_PER_PAGE},

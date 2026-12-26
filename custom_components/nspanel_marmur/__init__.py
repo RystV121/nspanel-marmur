@@ -29,7 +29,7 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
     hass.data[DOMAIN] = {}
     await hass.http.async_register_static_paths(
         [StaticPathConfig(FRONTEND_URL, str(Path(__file__).parent / "frontend"), True)])
-    for command in (ws_list, ws_save, ws_command, ws_history, ws_subscribe):
+    for command in (ws_list, ws_save, ws_command, ws_history, ws_subscribe, ws_upload):
         websocket_api.async_register_command(hass, command)
     return True
 
@@ -108,6 +108,18 @@ async def ws_command(hass: HomeAssistant, connection, msg) -> None:
 async def ws_history(hass: HomeAssistant, connection, msg) -> None:
     if ctrl := _get(hass, connection, msg):
         connection.send_result(msg["id"], await ctrl.async_history())
+
+
+@websocket_api.websocket_command({vol.Required("type"): f"{DOMAIN}/upload", vol.Required("entry_id"): str})
+@websocket_api.require_admin
+@websocket_api.async_response
+async def ws_upload(hass: HomeAssistant, connection, msg) -> None:
+    if ctrl := _get(hass, connection, msg):
+        if not ctrl.can_upload:
+            connection.send_error(msg["id"], websocket_api.ERR_NOT_FOUND, "Panel nie jest połączony")
+            return
+        await ctrl.async_upload()
+        connection.send_result(msg["id"])
 
 
 @websocket_api.websocket_command({vol.Required("type"): f"{DOMAIN}/subscribe", vol.Required("entry_id"): str})

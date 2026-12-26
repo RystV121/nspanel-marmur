@@ -1,0 +1,13 @@
+# Cały plik panelu w ESPHome. Nazwę i hasła wpisz swoje.
+substitutions:
+  device_name: nspanel
+  friendly_name: NSPanel
+  wifi_ssid: !secret wifi_ssid
+  wifi_password: !secret wifi_password
+
+packages:
+  marmur:
+    url: https://github.com/RystV121/nspanel-marmur
+    ref: main
+    files: [esphome/nspanel-marmur.yaml]
+    refresh: 1h
