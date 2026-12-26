@@ -1,7 +1,7 @@
 """Constants for NSPanel Marmur."""
 
 DOMAIN = "nspanel_marmur"
-VERSION = "0.2.0"
+VERSION = "0.2.1"
 PROTOCOL = 1
 
 CONF_NODE = "node"

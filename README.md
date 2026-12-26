@@ -1,8 +1,10 @@
+![NSPanel Marmur](docs/baner.png)
+
 # NSPanel Marmur
 
 Integracja Home Assistant do ściennego Sonoff NSPanel z czarno-złotym ekranem. Układ kafli, czujniki i przyciski ustawiasz w menu, bez YAML-a i bez ponownego wgrywania ekranu.
 
-> **Wersja 0.2.0.** Program panelu i ekran są gotowe, ale sprawdzone dopiero w symulatorze, jeszcze nie na prawdziwym panelu. Tylko model **EU**.
+> Tylko model **EU**, napisy po polsku. Program i ekran działają na prawdziwym panelu, ale projekt jest świeży.
 
 ## Instalacja
 

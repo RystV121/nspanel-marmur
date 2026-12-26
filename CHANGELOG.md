@@ -1,5 +1,9 @@
 # Zmiany
 
+### 0.2.1
+- Logo i ikona integracji (widoczne od Home Assistanta 2026.3).
+- Panel: godzina na ekranie startowym nie jest już ucięta od dołu.
+
 ### 0.2.0
 - Oprogramowanie panelu: gotowy plik ekranu (TFT), pakiet ESPHome i komponent, który rysuje wszystkie ekrany.
 - Przycisk „Wgraj ekran na panel” w zakładce Ekran.
