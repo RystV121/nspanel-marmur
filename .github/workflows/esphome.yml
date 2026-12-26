@@ -17,7 +17,7 @@ jobs:
           python3 - <<'E'
           import re
           s = open("../esphome/nspanel-marmur.yaml").read()
-          s = re.sub(r"external_components:.*?refresh: 1h\n", "external_components:\n  - source: ../components\n    components: [marmur]\n", s, flags=re.S)
+          s = re.sub(r"external_components:.*?refresh: 0s\n", "external_components:\n  - source: ../components\n    components: [marmur]\n", s, flags=re.S)
           open("pakiet.yaml", "w").write(s)
           open("test.yaml", "w").write("substitutions:\n  wifi_ssid: test\n  wifi_password: test-test\npackages:\n  marmur: !include pakiet.yaml\n")
           E

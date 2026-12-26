@@ -10,4 +10,4 @@ packages:
     url: https://github.com/RystV121/nspanel-marmur
     ref: main
     files: [esphome/nspanel-marmur.yaml]
-    refresh: 1h
+    refresh: 0s

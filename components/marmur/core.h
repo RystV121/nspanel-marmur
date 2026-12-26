@@ -822,10 +822,11 @@ class Core {
     char time[8] = "--:--";
     if (this->clock_.valid)
       snprintf(time, sizeof(time), "%d:%02d", this->clock_.hour % 100u, this->clock_.minute % 100u);
-    this->put_("time", text_(18, 12, 262, 86, 3, WHITE, bg, 1, time));
+    // a line higher than its box starts at the top of the box, so the box starts above the digits
+    this->put_("time", text_(18, 0, 262, 99, 3, WHITE, bg, 1, time));
     this->put_("date", text_(24, 101, 250, 28, 0, GOLD_TEXT, bg, 1,
                              this->online_ ? this->date_() : "Brak połączenia z HA"));
-    this->put_("in", text_(298, 14, 136, 50, 2, WHITE, bg, 1, deg_(this->f_("start", 0))));
+    this->put_("in", text_(298, 8, 136, 55, 2, WHITE, bg, 1, deg_(this->f_("start", 0))));
     std::string outside = whole_deg_(this->f_("start", 1));
     this->put_("out", text_(356, 95, 66, 32, 1, GOLD_TEXT, bg, 0, outside));
     this->zone_add_(14, 0, 270, 140, nullptr, [this]() { this->go_(Screen::SERVICE); }, 5000);
@@ -976,7 +977,7 @@ class Core {
     bool on = this->f_("room", 0) == "1";
     int percent = on ? std::min(100, atoi(this->f_("room", 1).c_str())) : 0, at = 26 + 4 * percent;
     this->head_(P_ROOM, "", on ? "Włączone" : "Wyłączone");
-    this->put_("level", text_(76, 52, 300, 96, 3, on ? WHITE : GREY, P_ROOM, 1, std::to_string(percent) + "%"));
+    this->put_("level", text_(76, 45, 300, 104, 3, on ? WHITE : GREY, P_ROOM, 1, std::to_string(percent) + "%"));
     int from = std::max(0, (this->knob_ < 0 ? at : this->knob_) - 23);
     this->put_("bar", (this->knob_ == at ? "" : crop_(from, 157, 47, 46, P_ROOM)) + crop_(26, 168, 4 * percent, 24, P_ROOM + 1) +
                           crop_(at, 168, 400 - 4 * percent, 24, P_ROOM) + fmt_("cirs %d,180,21,%u", at, rgb(0xFFF6DF)) +

@@ -8,7 +8,7 @@ substitutions:
   timezone: Europe/Warsaw
   tft_url: https://raw.githubusercontent.com/RystV121/nspanel-marmur/main/tft/nspanel_marmur.tft
   tft_baud_rate: "115200"
-  marmur_version: "0.2.0"
+  marmur_version: "0.2.1"
 
 esphome:
   name: ${name}
@@ -28,7 +28,7 @@ esp32:
 external_components:
   - source: github://RystV121/nspanel-marmur@main
     components: [marmur]
-    refresh: 1h
+    refresh: 0s
 
 logger:
   level: INFO
